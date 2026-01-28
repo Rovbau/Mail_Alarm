@@ -15,9 +15,9 @@ import traceback
 
 class Send_Mail():
     def __init__(self):
-        self.SMTP_server = "mail.gmx.net"
+        self.SMTP_server = "technikerstube.ch"
         self.SMTP_port = 465
-        self.sender_mail = "technischerdienst.zzm@gmx.ch"  #Passw: StrasseNr.
+        self.sender_mail = "techniker@technikerstube.ch"  #Beere J .
         print("Using default E-mail address: " + self.sender_mail)
 
     def sent_to_with_msg(self, password, to_address_list, message):
@@ -33,7 +33,7 @@ class Send_Mail():
             msg.set_content(message["msg"])
             # Send the email
             try:
-                with smtplib.SMTP_SSL("mail.gmx.net", 465) as smtp:
+                with smtplib.SMTP_SSL(self.SMTP_server, self.SMTP_port) as smtp:
                     smtp.login(self.sender_mail, password)
                     smtp.send_message(msg)
                     print(f"E-mail was sent to: {address}")
@@ -45,7 +45,7 @@ class Send_Mail():
 
 if __name__ == "__main__":
     send_mail = Send_Mail()
-    password = getpass()
+    password = getpass()  # Beere J .
 
-    mail_content ={ "subject": "Alarmmeldung", "msg": "Infotext..."}
-    send_mail.sent_to_with_msg(password, ["rovbau@gmx.net"], mail_content)
+    mail_content ={ "subject": "Alarmmeldung", "msg": "Infotext: Von Raspberry Pi gesendet."}
+    send_mail.sent_to_with_msg(password, ["techniker@technikerstube.ch"], mail_content)

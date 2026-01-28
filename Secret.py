@@ -1,3 +1,3 @@
 # The Secret file, dont publish
 
-password = "EnterThePasswordHere"
+password = "YourEmailPasswordHere" # For Technikerstube.ch email account

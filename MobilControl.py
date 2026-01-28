@@ -40,13 +40,15 @@ GPIO.output(LED_port, 0)
 
 TEMP_LIMIT = 27
 TEMP_SENSOR = '/sys/bus/w1/devices/28-00000de9360c'
-SEND_MAIL_TO = ["technischerdienst.zzm@gmx.ch"]
+SEND_MAIL_TO = ["technischerdienst.zzm@gmx.ch"]  # Strasse Nr.
 LOOP_TIME = 300 # Seconds
 SEND_MAIL_EVERY = 1 # hours
 
 temp_sensors = TempSensors()
 send_mail = Send_Mail()
 password = Secret.password
+print("Reading E-mail password from Secret.py ...")
+
 last_sent = datetime(2000, 1, 1)
 
 logging.basicConfig(filename='mobilcontrol_logfile.log', 
@@ -72,7 +74,7 @@ msg_monthly_test = (f"Das ist eine automatische Meldung vom ZZM \n\n"
                         f"Gruss - dein TD-ZZM Team")
 msg_monthly_test = Template(msg_monthly_test)
 
-sleep(60) # Wait for Internet
+sleep(6) # Wait for Internet
 logging.info('Start Programm MobilControl.py')
 
 while True:
